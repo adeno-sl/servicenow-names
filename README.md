@@ -10,9 +10,11 @@ documentation (release families named in `SNAPSHOT`) and ServiceNow's type decla
   file has the name on the instance.
 - `fields.tsv.gz`: every field of the instance (`table`, `field`, `type`, `reference`, `label`).
 - `menus.tsv.gz`: application menus and their modules.
-- `apis.tsv.gz`: script API names (`name`, `kind`, `status`, `source`): classes, client objects and their methods,
-  `declared` in the type declarations of @servicenow/glide or `documented` on the docs page in `source`. A declared
-  row names no page: read its api-reference page before recommending the method.
+- `apis.tsv.gz`: script API names (`name`, `kind`, `status`, `source`, `scope`): classes, client objects and their
+  methods, `declared` in the type declarations of @servicenow/glide or `documented` on the docs page in `source`. A
+  declared row names no page: read its api-reference page before recommending the method. `scope` is `global` on a
+  class or method the documentation gives for global scripts only, not for a scoped application; an empty `scope`
+  says nothing about the row.
 - `facts/<area>.tsv.gz`: what the instance holds per area (role contents, property values, shipped flows, tables,
   choices, names the docs state that the instance does not have), each file's first line naming the release and date.
 
